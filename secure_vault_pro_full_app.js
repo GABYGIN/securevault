@@ -153,7 +153,7 @@ export default function Login() {
   const [password, setPassword] = useState("");
 
   const login = async () => {
-    const res = await fetch("http://localhost:3000/auth/login", {
+    const res = await fetch("https://securevault-backend-zb1z.onrender.com/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password })
@@ -225,7 +225,7 @@ export default function Alerts() {
   const [alerts, setAlerts] = useState([]);
 
   useEffect(() => {
-    const socket = io("http://localhost:3000");
+    const socket = io("https://securevault-backend-zb1z.onrender.com");
 
     socket.on("alert", (data) => {
       setAlerts(prev => [data, ...prev]);
